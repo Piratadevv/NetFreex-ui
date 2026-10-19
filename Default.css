@@ -1,0 +1,326 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap");
+
+/* ==========================================================================
+   1. THEME VARIABLES
+   ========================================================================== */
+:root {
+    --nf-bg: #111215;
+    --nf-surface: #18191d;
+    --nf-white: #ffffff;
+    --nf-muted: #9ca3af;
+    --nf-border: rgba(255, 255, 255, 0.06);
+}
+
+html,
+body {
+    background-color: var(--nf-bg);
+    color: #f3f4f6 !important;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+}
+
+/* Transparent backdrop on the login page so the login background shows */
+body:has(#loginPage),
+html:has(body:has(#loginPage)) {
+    background: transparent !important;
+    background-color: transparent !important;
+}
+
+#loginPage,
+#loginPage .backgroundContainer {
+    background: transparent !important;
+    background-color: transparent !important;
+}
+
+/* ==========================================================================
+   2. NETFREEX LOGO (replaces the Jellyfin icon and title)
+   ========================================================================== */
+.MuiButton-startIcon:has(img),
+.MuiButton-startIcon img,
+.MuiAppBar-root img[src*="icon"],
+.MuiAppBar-root img[src*="logo"],
+.pageTitleWithLogo img,
+.pageTitleWithDefaultLogo img,
+.headerLogo img,
+#loginPage .pageTitleWithLogo,
+#loginPage .pageTitle {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    margin: 0 !important;
+}
+
+.MuiButtonBase-root:has(.MuiButton-startIcon img),
+.MuiToolbar-root>a.MuiButtonBase-root:first-of-type,
+.pageTitleWithLogo,
+.pageTitleWithDefaultLogo {
+    font-size: 0 !important;
+    color: transparent !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+}
+
+.MuiButtonBase-root:has(.MuiButton-startIcon img)::after,
+.MuiToolbar-root>a.MuiButtonBase-root:first-of-type::after,
+.pageTitleWithLogo::after,
+.pageTitleWithDefaultLogo::after {
+    content: "NETFREEX";
+    font-family: "Outfit", "Inter", sans-serif !important;
+    font-size: 1.4rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 4px !important;
+    color: var(--nf-white) !important;
+    line-height: 1 !important;
+    display: inline-block !important;
+    opacity: 0.95;
+    transition: opacity 0.2s ease;
+}
+
+/* ==========================================================================
+   3. HEADER BAR – styled to match the NetFreex dark theme
+   Jellyfin 12 uses React + MUI. The sidebar drawer is only rendered
+   when the menu button in the header is clicked, so we keep the header
+   visible and style it to blend with the dark theme.
+   ========================================================================== */
+
+/* ---- App bar / header bar ---- */
+.skinHeader,
+.MuiAppBar-root,
+.mainHeader {
+    background: var(--nf-surface) !important;
+    border-bottom: 1px solid var(--nf-border) !important;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4) !important;
+    color: var(--nf-white) !important;
+}
+
+/* Toolbar inside the header */
+.MuiToolbar-root,
+.headerTop {
+    background: transparent !important;
+    color: var(--nf-white) !important;
+}
+
+/* Header buttons (menu, search, user, etc.) */
+.skinHeader .headerButton,
+.skinHeader .MuiIconButton-root,
+.headerRight .MuiIconButton-root,
+.MuiToolbar-root .MuiIconButton-root {
+    color: var(--nf-muted) !important;
+    transition: color 0.2s ease, background 0.2s ease;
+}
+
+.skinHeader .headerButton:hover,
+.skinHeader .MuiIconButton-root:hover,
+.MuiToolbar-root .MuiIconButton-root:hover {
+    color: var(--nf-white) !important;
+    background: rgba(255, 255, 255, 0.07) !important;
+    border-radius: 10px;
+}
+
+/* Header tab strip (if present) */
+.headerTabs .MuiTab-root,
+.headerTabs button {
+    color: var(--nf-muted) !important;
+    text-transform: none !important;
+    font-weight: 500 !important;
+}
+
+.headerTabs .Mui-selected,
+.headerTabs .MuiTab-root.Mui-selected {
+    color: var(--nf-white) !important;
+}
+
+.headerTabs .MuiTabs-indicator {
+    background-color: var(--nf-white) !important;
+}
+
+/* ---- Sidebar drawer (when opened via menu button) ---- */
+.mainDrawer,
+.MuiDrawer-paper {
+    background: var(--nf-surface) !important;
+    border-right: 1px solid var(--nf-border) !important;
+    color: var(--nf-white) !important;
+    box-shadow: 8px 0 24px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Drawer scroll container */
+.mainDrawer-scrollContainer {
+    background: var(--nf-surface) !important;
+    padding-top: 16px !important;
+}
+
+/* NETFREEX branding at top of the drawer */
+.mainDrawer-scrollContainer::before {
+    content: "NETFREEX";
+    display: block;
+    font-family: "Outfit", "Inter", sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: var(--nf-white);
+    padding: 12px 24px 20px;
+}
+
+/* Remove the dark backdrop overlay when drawer is open */
+.MuiDrawer-root > .MuiBackdrop-root,
+.MuiModal-backdrop {
+    background: rgba(0, 0, 0, 0.55) !important;
+}
+
+/* Remove extra top padding from page content (header is visible now) */
+.skinBody,
+.mainAnimatedPages,
+.mainAnimatedPage,
+.page {
+    margin-left: 0 !important;
+}
+
+/* ==========================================================================
+   4. SIDEBAR NAV ITEMS
+   ========================================================================== */
+.navMenuOption {
+    margin: 2px 10px !important;
+    padding: 10px 14px !important;
+    border-radius: 10px !important;
+    color: #e5e7eb !important;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.navMenuOption:hover,
+.navMenuOption.navMenuOption-selected {
+    background: rgba(255, 255, 255, 0.07) !important;
+    color: var(--nf-white) !important;
+}
+
+.navMenuOptionIcon {
+    color: var(--nf-muted) !important;
+    margin-right: 14px !important;
+}
+
+.navMenuOption-selected .navMenuOptionIcon {
+    color: var(--nf-white) !important;
+}
+
+/* ==========================================================================
+   5. POSTER CARDS (home page + library)
+   Decorative styling only. No blanket background or border overrides,
+   which were hiding the artwork.
+   ========================================================================== */
+.cardImageContainer {
+    border-radius: 12px !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+}
+
+.cardScalable {
+    border-radius: 12px !important;
+    overflow: hidden !important;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card:hover .cardScalable {
+    transform: translateY(-6px) scale(1.03);
+    box-shadow: 0 16px 30px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+
+.cardOverlayContainer {
+    background: rgba(14, 15, 18, 0.4) !important;
+    border-radius: 12px !important;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+.card:hover .cardOverlayContainer {
+    opacity: 1;
+}
+
+.cardOverlayFab-primary {
+    background-color: var(--nf-white) !important;
+    color: #111215 !important;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Progress bars and badges */
+.itemProgressBar {
+    height: 4px !important;
+    background: rgba(255, 255, 255, 0.25) !important;
+    border-radius: 99px !important;
+}
+
+.itemProgressBarForeground {
+    background-color: var(--nf-white) !important;
+    border-radius: 99px !important;
+}
+
+.countIndicator,
+.playedIndicator {
+    background: rgba(17, 18, 21, 0.85) !important;
+    backdrop-filter: blur(8px);
+    color: var(--nf-white) !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    border-radius: 8px !important;
+    font-size: 0.75rem !important;
+    font-weight: 700 !important;
+}
+
+/* ==========================================================================
+   6. LOGIN CARD (frosted glass)
+   ========================================================================== */
+#loginPage .readOnlyContent,
+#loginPage form,
+.manualLoginForm,
+.visualLoginForm {
+    background: rgba(18, 20, 24, 0.72) !important;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    border-radius: 18px !important;
+    padding: 28px 26px !important;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65) !important;
+    max-width: 350px !important;
+    margin: 0 auto !important;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 40px #23252b inset !important;
+    -webkit-text-fill-color: #ffffff !important;
+    caret-color: #ffffff;
+    border-radius: 8px;
+}
+
+/* 2-line disclaimer */
+.loginDisclaimer,
+.loginDisclaimerContainer,
+.disclaimer,
+#loginPage .disclaimer,
+#loginPage .loginDisclaimer {
+    display: block !important;
+    position: relative !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    width: max-content !important;
+    max-width: 92vw !important;
+    white-space: pre-line !important;
+    text-align: center !important;
+    line-height: 1.85 !important;
+    font-size: 0.95rem !important;
+    font-weight: 500 !important;
+    color: #e5e7eb !important;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95), 0 0 4px rgba(0, 0, 0, 0.9);
+    margin: 24px 0 16px !important;
+}
+
+.loginDisclaimer::first-line,
+#loginPage .disclaimer::first-line {
+    font-family: "Outfit", "Inter", sans-serif !important;
+    font-size: 1.3rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 1.5px;
+    color: #ffffff !important;
+}
